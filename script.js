@@ -15,7 +15,7 @@
 /* ------------------- Typed.js (unchanged) ------------------- */
 if (window.Typed) {
  var typed = new Typed(".multiple-text", {
-    strings: ["Web Developer", "Python Developer"],
+    strings: ["Full Stack Developer", "Java Developer"],
     typeSpeed: 100,
     backSpeed: 100,
     backDelay: 1000,
@@ -215,3 +215,73 @@ document.addEventListener('DOMContentLoaded', function () {
   }); // end submit handler
 
 }); // end DOMContentLoaded
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const projectModal = document.getElementById("projectModal");
+    const closeBtn = document.getElementById("closeProjectModal");
+
+    if (!projectModal || !closeBtn) {
+        console.error("Project modal HTML is missing!");
+        return;
+    }
+
+    document.addEventListener("click", function (e) {
+
+        const button = e.target.closest(".about-project-btn");
+
+        if (!button) return;
+
+        const data = button.dataset;
+
+        document.getElementById("modalTitle").textContent = data.title || "Project";
+        document.getElementById("modalDescription").textContent = data.description || "Project details coming soon.";
+
+        const features = document.getElementById("modalFeatures");
+        features.replaceChildren();
+
+        (data.features || "").split("|").filter(Boolean).forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            features.appendChild(li);
+        });
+
+        const tech = document.getElementById("modalTech");
+        tech.replaceChildren();
+
+        (data.tech || "Not specified").split(",").filter(Boolean).forEach(item => {
+            const span = document.createElement("span");
+            span.textContent = item.trim();
+            tech.appendChild(span);
+        });
+
+        const github = document.getElementById("modalGithub");
+        const live = document.getElementById("modalLive");
+
+        github.style.display = data.github ? "inline-flex" : "none";
+        live.style.display = data.live ? "inline-flex" : "none";
+
+        if (data.github) github.href = data.github;
+        if (data.live) live.href = data.live;
+
+        projectModal.classList.add("active");
+        document.body.style.overflow = "hidden";
+    });
+
+    function closeModal() {
+        projectModal.classList.remove("active");
+        document.body.style.overflow = "";
+    }
+
+    closeBtn.addEventListener("click", closeModal);
+
+    projectModal.addEventListener("click", function (e) {
+        if (e.target === projectModal) closeModal();
+    });
+
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeModal();
+    });
+
+});
