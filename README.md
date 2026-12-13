@@ -1,1 +1,1 @@
-#  This Website is belongs to my professional Portfolio.
+#  This Website belongs to my professional Portfolio.
