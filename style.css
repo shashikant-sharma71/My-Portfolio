@@ -2568,7 +2568,7 @@ section{
      border-radius: .8rem;
      transition: .5s ease;
 }.footer-iconTop a i{
-    font-size: 2.4rem;
+    font-size: 1rem;
     color:rgb(0, 0, 0)
 }
 
@@ -2769,6 +2769,7 @@ section{
         display: flex; 
         font-size: 2rem;
         margin: 3rem 0;
+        color: rgb(0, 247, 222);
     }
     .home {
         flex-direction: column;
@@ -2799,7 +2800,7 @@ section{
         grid-template-columns: repeat(2, 1fr);
     }
     
-    .send-btn {
+    /* .send-btn {
         margin-left: 17rem;
         margin-top: 1rem;
         padding: 0.75rem 1.5rem;
@@ -2812,13 +2813,13 @@ section{
         border: none;
         transition: 0.3s ease;
      
-    }
+    } */
     
-    .send-btn:hover {
+    /* .send-btn:hover {
         
         color: rgb(0, 255, 170);
         box-shadow: 0 0 10x #ff0000, 0 0 15px #00ff0d;
-    }
+    } */
     
     .social-media1{
         margin-left:8rem;
